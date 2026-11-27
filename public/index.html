@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNTH MATRIX // 16-Step Cyberpunk Sequencer DAW</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="daw-app">
+    <!-- Top DAW Transport Bar -->
+    <header id="transport-bar">
+      <div class="brand">
+        <span class="matrix-led"></span>
+        <div class="logo-group">
+          <h1>SYNTH MATRIX</h1>
+          <span class="sub">16-STEP CYBERPUNK WEB AUDIO DAW</span>
+        </div>
+      </div>
+
+      <div class="transport-controls">
+        <button id="btn-play" class="btn primary-btn">▶ PLAY</button>
+        <button id="btn-stop" class="btn secondary-btn">■ STOP</button>
+        <button id="btn-clear" class="btn danger-btn">✕ CLEAR</button>
+
+        <div class="control-unit">
+          <label>TEMPO: <span id="val-bpm" class="glow-yellow">128</span> BPM</label>
+          <input type="range" id="slider-bpm" min="60" max="180" value="128">
+        </div>
+
+        <div class="control-unit">
+          <label>SWING: <span id="val-swing">0%</span></label>
+          <input type="range" id="slider-swing" min="0" max="60" step="5" value="0">
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-presets-modal" class="btn secondary-btn">PRESETS</button>
+        <button id="btn-save" class="btn-icon" title="Save Track">💾</button>
+      </div>
+    </header>
+
+    <!-- Visualizer & Master FX Strip -->
+    <div id="master-strip">
+      <!-- Realtime Audio Visualizer -->
+      <div class="visualizer-box">
+        <canvas id="scope-canvas"></canvas>
+      </div>
+
+      <!-- Live FX Parameters -->
+      <div class="fx-panel">
+        <div class="fx-knob-box">
+          <label>LOWPASS FILTER</label>
+          <input type="range" id="slider-cutoff" min="400" max="8000" step="50" value="3000">
+          <span id="val-cutoff" class="fx-val">3000 Hz</span>
+        </div>
+
+        <div class="fx-knob-box">
+          <label>DELAY TIME</label>
+          <input type="range" id="slider-delay" min="0.05" max="0.6" step="0.01" value="0.25">
+          <span id="val-delay" class="fx-val">250 ms</span>
+        </div>
+
+        <div class="fx-knob-box">
+          <label>MASTER GAIN</label>
+          <input type="range" id="slider-volume" min="0" max="1" step="0.05" value="0.8">
+          <span id="val-volume" class="fx-val">80%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16-Step Sequencer Matrix -->
+    <main id="matrix-container">
+      <!-- Step Numbers Header -->
+      <div class="matrix-header-row">
+        <div class="track-label-cell">TRACK / INSTRUMENT</div>
+        <div class="step-numbers-grid">
+          <span class="s-num">01</span><span class="s-num">02</span><span class="s-num">03</span><span class="s-num">04</span>
+          <span class="s-num bar-marker">05</span><span class="s-num">06</span><span class="s-num">07</span><span class="s-num">08</span>
+          <span class="s-num bar-marker">09</span><span class="s-num">10</span><span class="s-num">11</span><span class="s-num">12</span>
+          <span class="s-num bar-marker">13</span><span class="s-num">14</span><span class="s-num">15</span><span class="s-num">16</span>
+        </div>
+      </div>
+
+      <!-- Tracks Container -->
+      <div id="tracks-body">
+        <!-- Rendered dynamically by daw.js -->
+      </div>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer id="status-bar">
+      <div class="status-left">
+        <span class="badge">STEP: <strong id="hud-step" class="glow-cyan">--</strong></span>
+        <span class="badge">ACTIVE NOTES: <strong id="hud-notes" class="glow-green">0</strong></span>
+      </div>
+      <div class="status-right">
+        <button id="btn-analyze" class="btn-sm">API GROOVE ANALYSIS</button>
+        <span id="analysis-result" class="groove-tag">Matrix Ready</span>
+      </div>
+    </footer>
+
+    <!-- Presets Modal -->
+    <div id="modal-presets" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>AUDIO PATTERN PRESETS</h2>
+          <button id="btn-close-presets" class="btn-close">×</button>
+        </div>
+        <div class="preset-cards-list">
+          <div class="p-card" data-preset="cyberpunk_2077">
+            <h3>NIGHT CITY DARKSYNTH</h3>
+            <p>Aggressive 128 BPM industrial beat with gritty rolling bassline.</p>
+          </div>
+          <div class="p-card" data-preset="synthwave_80s">
+            <h3>OUTRUN SUNSET 1984</h3>
+            <p>116 BPM nostalgic analog groove with punchy snare & arpeggios.</p>
+          </div>
+          <div class="p-card" data-preset="acid_techno">
+            <h3>BERLIN ACID WAREHOUSE</h3>
+            <p>135 BPM driving kick with resonant bass filter automation.</p>
+          </div>
+          <div class="p-card" data-preset="chill_lofi">
+            <h3>NEON RAIN MIDNIGHT</h3>
+            <p>88 BPM warm, mellow downtempo rhythm with ambient lead.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Track Modal -->
+    <div id="modal-save" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>SAVE SYNTHWAVE TRACK</h2>
+          <button id="btn-close-save" class="btn-close">×</button>
+        </div>
+        <form id="form-save-track">
+          <label for="input-track-title">TRACK TITLE:</label>
+          <input type="text" id="input-track-title" placeholder="Cybernetic Odyssey" required maxlength="30">
+          <label for="input-producer">PRODUCER CALLSIGN:</label>
+          <input type="text" id="input-producer" placeholder="DJ Cipher" maxlength="20">
+          <div class="modal-actions">
+            <button type="submit" class="btn primary-btn">STORE IN MAIN-FRAME</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="daw.js"></script>
+</body>
+</html>
